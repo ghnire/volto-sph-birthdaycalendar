@@ -8,12 +8,20 @@ import birthdayPreferencesReducer from './reducers/birthdayPreferences';
 import DefaultBirthdayVariation from './variations/Default';
 import StyledBirthdayVariation from './variations/Styled';
 import CelebrationBirthdayVariation from './variations/Celebration';
+import BirthdayColorWidget from './widgets/BirthdayColorWidget';
 
 export default function applyConfig(config) {
   config.addonReducers = {
     ...config.addonReducers,
     sphBirthdays: birthdaysReducer,
     sphBirthdayPreferences: birthdayPreferencesReducer,
+  };
+  config.widgets = {
+    ...config.widgets,
+    widget: {
+      ...config.widgets?.widget,
+      sphBirthdayColor: BirthdayColorWidget,
+    },
   };
 
   config.blocks.blocksConfig.birthdayCalendar = {
