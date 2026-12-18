@@ -64,6 +64,13 @@ export default function birthdayPreferences(state = initialState, action = {}) {
         error: action.error,
       };
 
+    case 'RESET_SPH_BIRTHDAY_PREFERENCES_STATUS':
+      return {
+        ...state,
+        saved: false,
+        error: null,
+      };
+
     default:
       return state;
   }
