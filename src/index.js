@@ -2,11 +2,15 @@ import BirthdayCalendarView from './BirthdayCalendarView';
 import BirthdayCalendarEdit from './BirthdayCalendarEdit';
 import calendarSVG from '@plone/volto/icons/calendar.svg';
 import birthdaysReducer from './reducers/birthdays';
+import BirthdayPreferencesMenu from './BirthdayPreferencesMenu';
+import BirthdayPreferences from './BirthdayPreferences';
+import birthdayPreferencesReducer from './reducers/birthdayPreferences';
 
 export default function applyConfig(config) {
   config.addonReducers = {
     ...config.addonReducers,
     sphBirthdays: birthdaysReducer,
+    sphBirthdayPreferences: birthdayPreferencesReducer,
   };
 
   config.blocks.blocksConfig.birthdayCalendar = {
@@ -20,6 +24,23 @@ export default function applyConfig(config) {
     mostUsed: false,
     sidebarTab: 1,
   };
+
+  config.settings.appExtras = [
+    ...(config.settings.appExtras || []),
+    {
+      match: '/',
+      component: BirthdayPreferencesMenu,
+    },
+  ];
+
+  config.addonRoutes = [
+    ...(config.addonRoutes || []),
+    {
+      path: '/birthday-preferences',
+      component: BirthdayPreferences,
+      exact: true,
+    },
+  ];
 
   return config;
 }
