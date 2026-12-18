@@ -8,8 +8,11 @@ export const GET_BIRTHDAYS = 'GET_SPH_BIRTHDAYS';
  * @returns {Object} Redux API request action.
  */
 export function getBirthdays(pastDays = 7, futureDays = 14) {
+  const queryKey = `${pastDays}:${futureDays}`;
+
   return {
     type: GET_BIRTHDAYS,
+    queryKey,
     request: {
       op: 'get',
       path: `/@upcoming-birthdays?past_days=${pastDays}&future_days=${futureDays}`,
