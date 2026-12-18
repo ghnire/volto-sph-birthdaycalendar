@@ -5,7 +5,7 @@ const BirthdayCalendarSchema = () => ({
     {
       id: 'default',
       title: 'Default',
-      fields: ['title', 'pastDays', 'futureDays'],
+      fields: ['title', 'pastDays', 'futureDays', 'showTodayLabel'],
     },
   ],
 
@@ -32,6 +32,13 @@ const BirthdayCalendarSchema = () => ({
       minimum: 0,
       maximum: 365,
       default: 14,
+    },
+
+    showTodayLabel: {
+      title: 'Show Today Label',
+      description: "Whether to show a label for today's birthdays.",
+      type: 'boolean',
+      default: true,
     },
   },
 

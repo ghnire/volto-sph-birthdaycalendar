@@ -9,6 +9,7 @@ const BirthdayCalendarView = ({ data = {} }) => {
   const title = data.title ?? 'Birthdays';
   const pastDays = data.pastDays ?? 7;
   const futureDays = data.futureDays ?? 14;
+  const showTodayLabel = data.showTodayLabel ?? true;
 
   const queryKey = `${pastDays}:${futureDays}`;
 
@@ -31,9 +32,7 @@ const BirthdayCalendarView = ({ data = {} }) => {
 
       {error && <p role="alert">Unable to load birthdays.</p>}
 
-      {loaded && !loading && birthdays.length === 0 && (
-        <p>No birthdays in this period.</p>
-      )}
+      {loaded && !loading && birthdays.length === 0 && <p>No cake for you!</p>}
 
       {loaded && !loading && birthdays.length > 0 && (
         <ul>
@@ -43,7 +42,7 @@ const BirthdayCalendarView = ({ data = {} }) => {
             let relativeDate;
 
             if (daysUntil === 0) {
-              relativeDate = 'Today!';
+              relativeDate = showTodayLabel ? 'Today!' : null;
             } else if (daysUntil < 0) {
               const days = Math.abs(daysUntil);
               relativeDate = `${days} ${days === 1 ? 'day' : 'days'} ago`;
@@ -58,9 +57,7 @@ const BirthdayCalendarView = ({ data = {} }) => {
                 <strong>{birthday.fullname}</strong>
                 {' - '}
                 {birthday.date}
-                {' ('}
-                {relativeDate}
-                {')'}
+                {relativeDate && <> ({relativeDate})</>}
               </li>
             );
           })}
