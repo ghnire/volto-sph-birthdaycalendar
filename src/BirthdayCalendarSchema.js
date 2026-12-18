@@ -1,4 +1,4 @@
-const BirthdayCalendarSchema = () => ({
+const BirthdayCalendarSchema = ({ data = {} } = {}) => ({
   title: 'Birthday Calendar',
 
   fieldsets: [
@@ -10,9 +10,25 @@ const BirthdayCalendarSchema = () => ({
         'pastDays',
         'futureDays',
         'showTodayLabel',
+        'emptyMessage',
         'variation',
       ],
     },
+    ...(data.variation === 'celebration'
+      ? [
+          {
+            id: 'celebrationColors',
+            title: 'Celebration Colors',
+            fields: [
+              'headerBackgroundColor',
+              'headerFontColor',
+              'cardBorderColor',
+              'cardBackgroundColor',
+              'cardFontColor',
+            ],
+          },
+        ]
+      : []),
   ],
 
   properties: {
@@ -29,6 +45,7 @@ const BirthdayCalendarSchema = () => ({
       choices: [
         ['default', 'Default'],
         ['styled', 'Styled'],
+        ['celebration', 'Celebration'],
       ],
       default: 'default',
     },
@@ -56,6 +73,49 @@ const BirthdayCalendarSchema = () => ({
       description: "Whether to show a label for today's birthdays.",
       type: 'boolean',
       default: true,
+    },
+
+    headerBackgroundColor: {
+      title: 'Header background color',
+      type: 'string',
+      widget: 'sphBirthdayColor',
+      default: '#37669F',
+    },
+
+    headerFontColor: {
+      title: 'Header font color',
+      type: 'string',
+      widget: 'sphBirthdayColor',
+      default: '#FFFFFF',
+    },
+
+    cardBorderColor: {
+      title: 'Card left border color',
+      type: 'string',
+      widget: 'sphBirthdayColor',
+      default: '#2864A0',
+    },
+
+    cardBackgroundColor: {
+      title: 'Card background color',
+      type: 'string',
+      widget: 'sphBirthdayColor',
+      default: '#F5F8FC',
+    },
+
+    cardFontColor: {
+      title: 'Card font color',
+      type: 'string',
+      widget: 'sphBirthdayColor',
+      default: '#243247',
+    },
+
+    emptyMessage: {
+      title: 'Message when no birthdays',
+      description:
+        'Text displayed when no birthdays match the selected period.',
+      type: 'string',
+      default: 'No cake for you!',
     },
   },
 

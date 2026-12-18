@@ -14,7 +14,7 @@ const BirthdayCalendarEdit = (props) => {
 
       <SidebarPortal selected={selected}>
         <BlockDataForm
-          schema={BirthdayCalendarSchema()}
+          schema={BirthdayCalendarSchema({ data })}
           title="Birthday Calendar"
           formData={data}
           block={block}

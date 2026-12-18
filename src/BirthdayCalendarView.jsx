@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getBirthdays } from './actions/birthdays';
 import Default from './variations/Default';
 import Styled from './variations/Styled';
+import Celebration from './variations/Celebration';
 
 const BirthdayCalendarView = ({ data = {} }) => {
   const dispatch = useDispatch();
@@ -12,8 +13,15 @@ const BirthdayCalendarView = ({ data = {} }) => {
   const pastDays = data.pastDays ?? 7;
   const futureDays = data.futureDays ?? 14;
   const showTodayLabel = data.showTodayLabel ?? true;
+  const emptyMessage = data.emptyMessage ?? 'No cake for you!';
   const variation = data.variation ?? 'default';
-  const BirthdayList = variation === 'styled' ? Styled : Default;
+
+  const BirthdayList =
+    {
+      default: Default,
+      styled: Styled,
+      celebration: Celebration,
+    }[variation] ?? Default;
 
   const queryKey = `${pastDays}:${futureDays}`;
 
@@ -30,17 +38,36 @@ const BirthdayCalendarView = ({ data = {} }) => {
 
   return (
     <div className="birthday-calendar">
-      <h3>{title}</h3>
+      {variation !== 'celebration' && <h3>{title}</h3>}
 
       {loading && <p>Loading birthdays...</p>}
 
       {error && <p role="alert">Unable to load birthdays.</p>}
 
-      {loaded && !loading && birthdays.length === 0 && <p>No cake for you!</p>}
-
-      {loaded && !loading && birthdays.length > 0 && (
-        <BirthdayList birthdays={birthdays} showTodayLabel={showTodayLabel} />
-      )}
+      {loaded &&
+        !loading &&
+        !error &&
+        (variation === 'celebration' ? (
+          <BirthdayList
+            title={title}
+            birthdays={birthdays}
+            showTodayLabel={showTodayLabel}
+            emptyMessage={emptyMessage}
+            headerBackgroundColor={data.headerBackgroundColor}
+            headerFontColor={data.headerFontColor}
+            cardBorderColor={data.cardBorderColor}
+            cardBackgroundColor={data.cardBackgroundColor}
+            cardFontColor={data.cardFontColor}
+          />
+        ) : birthdays.length === 0 ? (
+          <p>{emptyMessage}</p>
+        ) : (
+          <BirthdayList
+            title={title}
+            birthdays={birthdays}
+            showTodayLabel={showTodayLabel}
+          />
+        ))}
     </div>
   );
 };
