@@ -5,7 +5,13 @@ const BirthdayCalendarSchema = () => ({
     {
       id: 'default',
       title: 'Default',
-      fields: ['title', 'pastDays', 'futureDays', 'showTodayLabel'],
+      fields: [
+        'title',
+        'pastDays',
+        'futureDays',
+        'showTodayLabel',
+        'variation',
+      ],
     },
   ],
 
@@ -14,6 +20,17 @@ const BirthdayCalendarSchema = () => ({
       title: 'Title',
       type: 'string',
       default: 'Birthdays',
+    },
+
+    variation: {
+      title: 'Style',
+      description: 'Choose the visual appearance of the birthday calendar.',
+      type: 'string',
+      choices: [
+        ['default', 'Default'],
+        ['styled', 'Styled'],
+      ],
+      default: 'default',
     },
 
     pastDays: {

@@ -1,0 +1,36 @@
+.sph-birthday-styled {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--sph-birthday-background, #f5f8fc);
+    color: var(--sph-birthday-text, #243247);
+    border-left: 4px solid var(--sph-birthday-accent, #2864a0);
+    border-radius: var(--sph-birthday-radius, 8px);
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__relative {
+    color: var(--sph-birthday-accent, #2864a0);
+    white-space: nowrap;
+    font-size: 0.9em;
+  }
+
+  @media (max-width: 600px) {
+    &__item {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}
