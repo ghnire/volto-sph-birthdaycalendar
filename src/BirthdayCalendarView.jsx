@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getBirthdays } from './actions/birthdays';
+import Default from './variations/Default';
+import Styled from './variations/Styled';
 
 const BirthdayCalendarView = ({ data = {} }) => {
   const dispatch = useDispatch();
@@ -10,6 +12,8 @@ const BirthdayCalendarView = ({ data = {} }) => {
   const pastDays = data.pastDays ?? 7;
   const futureDays = data.futureDays ?? 14;
   const showTodayLabel = data.showTodayLabel ?? true;
+  const variation = data.variation ?? 'default';
+  const BirthdayList = variation === 'styled' ? Styled : Default;
 
   const queryKey = `${pastDays}:${futureDays}`;
 
@@ -35,33 +39,7 @@ const BirthdayCalendarView = ({ data = {} }) => {
       {loaded && !loading && birthdays.length === 0 && <p>No cake for you!</p>}
 
       {loaded && !loading && birthdays.length > 0 && (
-        <ul>
-          {birthdays.map((birthday) => {
-            const daysUntil = birthday.days_until;
-
-            let relativeDate;
-
-            if (daysUntil === 0) {
-              relativeDate = showTodayLabel ? 'Today!' : null;
-            } else if (daysUntil < 0) {
-              const days = Math.abs(daysUntil);
-              relativeDate = `${days} ${days === 1 ? 'day' : 'days'} ago`;
-            } else {
-              relativeDate = `in ${daysUntil} ${
-                daysUntil === 1 ? 'day' : 'days'
-              }`;
-            }
-
-            return (
-              <li key={`${birthday.id}-${birthday.date}`}>
-                <strong>{birthday.fullname}</strong>
-                {' - '}
-                {birthday.date}
-                {relativeDate && <> ({relativeDate})</>}
-              </li>
-            );
-          })}
-        </ul>
+        <BirthdayList birthdays={birthdays} showTodayLabel={showTodayLabel} />
       )}
     </div>
   );

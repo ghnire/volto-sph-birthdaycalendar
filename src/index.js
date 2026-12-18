@@ -5,6 +5,8 @@ import birthdaysReducer from './reducers/birthdays';
 import BirthdayPreferencesMenu from './BirthdayPreferencesMenu';
 import BirthdayPreferences from './BirthdayPreferences';
 import birthdayPreferencesReducer from './reducers/birthdayPreferences';
+import DefaultBirthdayVariation from './variations/Default';
+import StyledBirthdayVariation from './variations/Styled';
 
 export default function applyConfig(config) {
   config.addonReducers = {
@@ -23,6 +25,19 @@ export default function applyConfig(config) {
     restricted: false,
     mostUsed: false,
     sidebarTab: 1,
+    variations: [
+      {
+        id: 'default',
+        title: 'Default',
+        isDefault: true,
+        template: DefaultBirthdayVariation,
+      },
+      {
+        id: 'styled',
+        title: 'Styled',
+        template: StyledBirthdayVariation,
+      },
+    ],
   };
 
   config.settings.appExtras = [
