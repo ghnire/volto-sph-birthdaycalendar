@@ -1,11 +1,33 @@
 import React from 'react';
+import SidebarPortal from '@plone/volto/components/manage/Sidebar/SidebarPortal';
+import BlockDataForm from '@plone/volto/components/manage/Form/BlockDataForm';
 
-const BirthdayCalendarEdit = () => {
+import BirthdayCalendarSchema from './BirthdayCalendarSchema';
+import BirthdayCalendarView from './BirthdayCalendarView';
+
+const BirthdayCalendarEdit = (props) => {
+  const { data, block, onChangeBlock, selected } = props;
+
   return (
-    <div className="birthday-calendar-edit">
-      <h3>Birthdays</h3>
-      <p>Birthday calendar editor is working.</p>
-    </div>
+    <>
+      <BirthdayCalendarView {...props} />
+
+      <SidebarPortal selected={selected}>
+        <BlockDataForm
+          schema={BirthdayCalendarSchema()}
+          title="Birthday Calendar"
+          formData={data}
+          block={block}
+          onChangeField={(id, value) => {
+            onChangeBlock(block, {
+              ...data,
+              [id]: value,
+            });
+          }}
+          onChangeBlock={onChangeBlock}
+        />
+      </SidebarPortal>
+    </>
   );
 };
 
