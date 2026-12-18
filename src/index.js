@@ -54,6 +54,21 @@ export default function applyConfig(config) {
     ],
   };
 
+  // Allow Birthday Calendar blocks inside Volto Grid blocks.
+  const gridConfig = config.blocks.blocksConfig.gridBlock;
+
+  if (gridConfig) {
+    gridConfig.allowedBlocks = [
+      ...new Set([...(gridConfig.allowedBlocks || []), 'birthdayCalendar']),
+    ];
+
+    // Grid maintains its own nested block configuration.
+    gridConfig.blocksConfig = {
+      ...gridConfig.blocksConfig,
+      birthdayCalendar: config.blocks.blocksConfig.birthdayCalendar,
+    };
+  }
+
   config.settings.appExtras = [
     ...(config.settings.appExtras || []),
     {

@@ -76,6 +76,17 @@ Authenticated employees can:
 
 The page loads current values through `GET /@birthday-preferences`. It uses Semantic UI React, client-side date validation including February 29, and server-side validation in Plone. Saving displays confirmation; editing any field or clearing the date resets stale success/error feedback. Unsaved changes are discarded on refresh.
 
+### Nested block support
+
+The Birthday Calendar block supports:
+
+- Standard Volto pages
+- EEA Columns blocks (`@eeacms/volto-columns-block`)
+- Volto Grid blocks
+
+Grid support is enabled through the add-on configuration,
+without modifying Volto core.
+
 ## Development setup
 
 Development checkout:

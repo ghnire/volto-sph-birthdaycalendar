@@ -1,6 +1,6 @@
 {
   "name": "volto-sph-birthdaycalendar",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Volto birthday calendar block for Spark Holland intranet.",
   "main": "src/index.js",
   "files": [
@@ -17,7 +17,6 @@
   "author": "ghnire",
   "scripts": {},
   "addons": [],
-  "dependencies": {},
   "peerDependencies": {
     "@plone/volto": "^18.7.0",
     "react": "^18.2.0",
