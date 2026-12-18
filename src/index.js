@@ -7,6 +7,7 @@ import BirthdayPreferences from './BirthdayPreferences';
 import birthdayPreferencesReducer from './reducers/birthdayPreferences';
 import DefaultBirthdayVariation from './variations/Default';
 import StyledBirthdayVariation from './variations/Styled';
+import CelebrationBirthdayVariation from './variations/Celebration';
 
 export default function applyConfig(config) {
   config.addonReducers = {
@@ -36,6 +37,11 @@ export default function applyConfig(config) {
         id: 'styled',
         title: 'Styled',
         template: StyledBirthdayVariation,
+      },
+      {
+        id: 'celebration',
+        title: 'Celebration',
+        template: CelebrationBirthdayVariation,
       },
     ],
   };

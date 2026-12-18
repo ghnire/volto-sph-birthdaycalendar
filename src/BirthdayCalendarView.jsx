@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getBirthdays } from './actions/birthdays';
 import Default from './variations/Default';
 import Styled from './variations/Styled';
+import Celebration from './variations/Celebration';
 
 const BirthdayCalendarView = ({ data = {} }) => {
   const dispatch = useDispatch();
@@ -13,7 +14,13 @@ const BirthdayCalendarView = ({ data = {} }) => {
   const futureDays = data.futureDays ?? 14;
   const showTodayLabel = data.showTodayLabel ?? true;
   const variation = data.variation ?? 'default';
-  const BirthdayList = variation === 'styled' ? Styled : Default;
+
+  const BirthdayList =
+    {
+      default: Default,
+      styled: Styled,
+      celebration: Celebration,
+    }[variation] ?? Default;
 
   const queryKey = `${pastDays}:${futureDays}`;
 
@@ -30,7 +37,7 @@ const BirthdayCalendarView = ({ data = {} }) => {
 
   return (
     <div className="birthday-calendar">
-      <h3>{title}</h3>
+      {variation !== 'celebration' && <h3>{title}</h3>}
 
       {loading && <p>Loading birthdays...</p>}
 
@@ -39,7 +46,11 @@ const BirthdayCalendarView = ({ data = {} }) => {
       {loaded && !loading && birthdays.length === 0 && <p>No cake for you!</p>}
 
       {loaded && !loading && birthdays.length > 0 && (
-        <BirthdayList birthdays={birthdays} showTodayLabel={showTodayLabel} />
+        <BirthdayList
+          title={title}
+          birthdays={birthdays}
+          showTodayLabel={showTodayLabel}
+        />
       )}
     </div>
   );

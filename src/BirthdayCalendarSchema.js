@@ -29,6 +29,7 @@ const BirthdayCalendarSchema = () => ({
       choices: [
         ['default', 'Default'],
         ['styled', 'Styled'],
+        ['celebration', 'Celebration'],
       ],
       default: 'default',
     },
